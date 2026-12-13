@@ -4,9 +4,11 @@ on:
   push:
     paths:
       - "spotify_dbt/**"
+      - ".github/workflows/dbt-validate.yml"
   pull_request:
     paths:
       - "spotify_dbt/**"
+      - ".github/workflows/dbt-validate.yml"
 
 jobs:
   dbt-compile:
