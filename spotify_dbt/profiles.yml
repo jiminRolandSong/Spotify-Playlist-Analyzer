@@ -10,12 +10,14 @@ spotify_dbt:
       dbname: playlist_db
       schema: dbt_dev
       threads: 1
+    # Supabase target: credentials come from environment variables, never from this file.
+    #   export SUPABASE_DB_HOST=... SUPABASE_DB_USER=... SUPABASE_DB_PASSWORD=...
     supabase:
       type: postgres
-      host: aws-1-us-east-1.pooler.supabase.com
+      host: "{{ env_var('SUPABASE_DB_HOST', '') }}"
       port: 6543
-      user: postgres.awipqsxqjcebdgusizfd
-      password: "nE*Hbt?kw9,QJ%D"
+      user: "{{ env_var('SUPABASE_DB_USER', '') }}"
+      password: "{{ env_var('SUPABASE_DB_PASSWORD', '') }}"
       dbname: postgres
       schema: public
       threads: 1
