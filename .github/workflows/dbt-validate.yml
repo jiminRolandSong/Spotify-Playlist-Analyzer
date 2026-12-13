@@ -44,4 +44,7 @@ jobs:
 
       - name: dbt compile
         working-directory: spotify_dbt
-        run: dbt compile --target ci
+        # The repo ships its own profiles.yml, which dbt would read from this
+        # folder first, so point dbt at the CI profile. No database runs in CI,
+        # so skip reading the warehouse catalog.
+        run: dbt compile --target ci --profiles-dir ~/.dbt --no-populate-cache
